@@ -1,22 +1,6 @@
-/* Hallmark · shape: Narrative Workflow · genre: editorial · theme: Specimen (deal 3/3, seed personal-portfolio-brishab-btech-c0ed·15003318·2026-10-31·r0) · redesign: full
- * hero: Banner (56svh, a split inside it: type on five columns, the live search on seven; stage one shows above the fold) · nav: slab · footer: colophon block · imagery: the product live (two search canvases, a game board), two captures of the desktop apps, one photograph (a small portrait of the owner beside the name, in colour, by request) · signature: a breadth-first search that answers the cursor, ink cells with a blue frontier, live in the hero
- * axes: light/sans/cool · posture: restrained · contrast: pass · fold: pass · modes: light+dark · draw: 658f97 · job: hire · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, two live demos bring a dozen controls; every control is now the theme's square pair, one filled primary on the whole page */
-/* Hallmark · waive 8 · the sections keep the page's order: race, game, repos, commits, builder, contact · a redesign keeps the content; the composition is new, a numbered workflow on hairlines */
-/* Hallmark · waive 47b · one frame, the Bagh Chal board, the game's own wooden board art · the board is the product and the pieces sit on it */
-/* Hallmark · waive 49b · the address brishabkc24@gmail.com is one word of 23 characters and takes two lines at 320px · an email address cannot be shortened */
-/* Hallmark · dismissed 41 · .panel canvas is a drawing surface with no text; the maze colours are tokens the script reads */
-/* Hallmark · reworded "Try one" to "1. Watch two searches race.", "Play Bagh Chal" to "2. Play the tigers, or the goats.", "Projects" to "3. Read the three repos.", "GitHub activity" to "4. Follow a year of commits.", "About" to "5. Who builds this, in Kathmandu." · the Narrative Workflow numbers its stages; 54 named the eyebrows those heads leaned on; each head carries a noun the page already has */
-/* Hallmark · reworded the hero line "BTech AI student at Purbanchal University and frontend developer. I build classroom software and games that show how search, learning and logic actually work." to "BTech AI student in Kathmandu, building games that show how search works." · 58 allows one sentence of twelve words; the who and the where stay on the first screen */
-/* Hallmark · reworded "Skills" from an h2 to the head of the skills rows inside stage 5 · the draw folds what the builder does into one stage */
-/* Hallmark · dropped math-tug-arena.svg · 80 names a drawn interface where a capture belongs; the row is set in type until a screenshot exists */
-/* Hallmark · dropped https://github.com/brishabkc24/math-tug-arena, https://brishabkc24.github.io/math-tug-arena/, "Math Tug Arena" · the project is not on GitHub yet; the row and its links return when it is */
-/* Hallmark · dropped #github · the nav's GitHub now opens the profile, which is what a visitor expects; stage 4 is reached by scrolling */
-/* Hallmark · dropped ghchart.rshah.org, brishabkc24, 239166329 · the page now draws the year of commits itself from the GitHub API, and the portrait is the local file assets/portrait.webp */
-/* Hallmark · dropped 3days · it was the live "pushed 3 days ago" line from the GitHub API, which changes every day */
-/* Hallmark · hero-review: fix · 4 findings · 4 resolved (the resting search drawn for everyone, the diamond held at every size, stage one above the 1280 fold, the posture named truthfully) */
-/* Hallmark · finish-review: subagent · 7 findings · 7 resolved (the portrait's duotone pinned to ink on oat in both modes; the chart and the phone recording in the page's blue; the diamond capped one ring inside the shorter edge; a page noun in every stage head; the chart scrolls at its own size on a phone; the captures keep their proportions on six columns) · gap: none */
-/* Hallmark · owner override · one face: Geist for display, body and figures, the hairline serif was unclear on the owner's screen · dark mode: black paper, and the close band stays dark instead of flipping light */
+/* Brishab KC, portfolio. Oat paper, ink, one blue; Geist throughout.
+ * A numbered workflow on hairlines: projects, the game, the race, the videos, the commits,
+ * the builder, then the close on an ink band. Dark mode re-derives the same system in tokens.css. */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -418,6 +402,49 @@ input[type="range"]:focus-visible {
   font-size: var(--text-sm);
   color: var(--color-muted);
   font-variant-numeric: tabular-nums;
+}
+
+/* Three figures under the buttons, on a hairline */
+.hero__facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  justify-self: stretch;
+  margin: var(--space-xs) 0 0;
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-ink);
+}
+
+.hero__facts div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding-inline: var(--space-lg);
+  border-left: var(--rule-hair) solid var(--color-rule);
+}
+
+.hero__facts div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.hero__facts dt {
+  order: 2;
+  max-width: 13ch;
+  font-size: var(--text-sm);
+  line-height: 1.3;
+  color: var(--color-muted);
+}
+
+.hero__facts dd {
+  order: 1;
+  margin: 0;
+  font-family: var(--font-outlier);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
 }
 
 /* ----- Stages: the numbered workflow ----------------------------------- */
@@ -903,13 +930,68 @@ input[type="range"]:focus-visible {
   height: 14px;
 }
 
+.index__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+}
+
+.index__title h3 {
+  flex-basis: 100%;
+}
+
+/* A live app: a square tag in the page's blue */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-3xs) var(--space-xs);
+  border: var(--rule-hair) solid var(--color-accent);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--color-accent);
+  animation: tag-blink 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes tag-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.index__title .index__meta {
+  margin-top: 0;
+}
+
 .index__body p {
   max-width: 48ch;
+}
+
+.index__facts {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-2);
 }
 
 .index__stack {
   margin-top: var(--space-sm);
   font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.index__note {
+  margin-top: var(--space-sm);
+  font-size: var(--text-xs);
   color: var(--color-muted);
 }
 
@@ -937,6 +1019,138 @@ input[type="range"]:focus-visible {
 .index__more {
   margin-top: var(--space-lg);
   color: var(--color-ink-2);
+}
+
+/* ----- Stage 4: the videos, four upright plates ----------------------------- */
+.reels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule-hair) solid var(--color-ink);
+  padding-top: var(--space-xl);
+}
+
+.reel {
+  display: grid;
+  gap: var(--space-2xs);
+  color: inherit;
+  text-decoration: none;
+}
+
+.reel__frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  margin-bottom: var(--space-sm);
+  background: var(--color-paper-2);
+  outline: var(--rule-hair) solid var(--color-rule);
+  outline-offset: -1px;
+}
+
+.reel__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-long) var(--ease-out);
+}
+
+.reel__play {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.reel__play svg {
+  width: 20px;
+  height: 20px;
+  margin-left: 2px;
+}
+
+.reel__title {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color var(--dur-short) var(--ease-out);
+}
+
+.reel__where {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.reel:hover .reel__frame img,
+.reel:focus-visible .reel__frame img {
+  transform: scale(1.03);
+}
+
+.reel:hover .reel__play,
+.reel:focus-visible .reel__play {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.reel:hover .reel__title,
+.reel:focus-visible .reel__title {
+  text-decoration-color: var(--color-accent);
+}
+
+.reel:focus-visible {
+  outline: none;
+}
+
+.reel:focus-visible .reel__frame {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-2xl);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.channels a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  color: var(--color-ink-2);
+}
+
+.channels a:hover {
+  color: var(--color-ink);
+}
+
+.channels svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag::before {
+    animation: none;
+  }
+
+  .reel__frame img {
+    transition: none;
+  }
 }
 
 /* ----- Stage 4: GitHub ----------------------------------------------------- */
@@ -1310,6 +1524,11 @@ input[type="range"]:focus-visible {
   .bc__board {
     max-width: none;
   }
+
+  .reels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-xl);
+  }
 }
 
 @media (max-width: 479px) {
@@ -1347,5 +1566,35 @@ input[type="range"]:focus-visible {
 
   .bc__banner {
     font-size: var(--text-md);
+  }
+
+  .hero__facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero__facts div {
+    padding-inline: var(--space-sm);
+  }
+
+  .hero__facts dt {
+    font-size: var(--text-xs);
+  }
+
+  .hero__facts dd {
+    font-size: var(--text-lg);
+  }
+
+  .reels {
+    gap: var(--space-lg) var(--space-md);
+  }
+
+  .reel__play {
+    width: 40px;
+    height: 40px;
+  }
+
+  .channels {
+    flex-direction: column;
+    gap: var(--space-xs);
   }
 }

@@ -21,7 +21,7 @@
   --tracking-display: -0.02em; --display-weight: 500; --display-optical: 96;
 }
 
-/* Dark mode: the same system re-derived, never inverted (dark-mode.md). The
+/* Dark mode: the same system re-derived, never inverted. The
    page's toggle sets data-theme; the media block only applies when it has
    not been set. The anchor hues (oat 82, ink blue 262) never move. */
 :root[data-theme="dark"] {
